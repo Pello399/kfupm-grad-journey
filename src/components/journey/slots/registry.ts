@@ -11,6 +11,9 @@
  */
 import type { ComponentType } from "react";
 import type { Graduate, Station } from "@/types";
+import { FamilyShareCard } from "@/components/extras/FamilyShareCard";
+import { MarchVisualizer } from "@/components/extras/MarchVisualizer";
+import { TransportFilter } from "@/components/maps/TransportFilter";
 
 export type SlotName = "StadiumView" | "TransportFilter" | "MarchVisualizer" | "FamilyShareCard";
 
@@ -22,9 +25,9 @@ export interface JourneySlotProps {
 
 export const SLOT_COMPONENTS: Partial<Record<SlotName, ComponentType<JourneySlotProps>>> = {
   // StadiumView: dynamic(() => import("@/components/stadium/StadiumView"), { ssr: false }),
-  // TransportFilter: dynamic(() => import("@/components/maps/TransportFilter")),
-  // MarchVisualizer: dynamic(() => import("@/components/stadium/MarchVisualizer"), { ssr: false }),
-  // FamilyShareCard: dynamic(() => import("@/components/extras/FamilyShareCard")),
+  TransportFilter,
+  MarchVisualizer,
+  FamilyShareCard,
 };
 
 export const SLOT_META: Record<SlotName, { title: string; hint: string; folder: string }> = {
@@ -41,7 +44,7 @@ export const SLOT_META: Record<SlotName, { title: string; hint: string; folder: 
   MarchVisualizer: {
     title: "مسار المسيرة",
     hint: "دور كليتك والطريق إلى المنصة",
-    folder: "src/components/stadium/",
+    folder: "src/components/extras/",
   },
   FamilyShareCard: {
     title: "بطاقة مشاركة للعائلة",
@@ -52,9 +55,10 @@ export const SLOT_META: Record<SlotName, { title: string; hint: string; folder: 
 
 /** Which slots appear on which station (by station id from stations.json). */
 export const STATION_SLOTS: Record<string, SlotName[]> = {
+  invitations: ["FamilyShareCard"],
   parking: ["TransportFilter"],
   buses: ["TransportFilter"],
-  gate: ["StadiumView"],
+  gate: ["TransportFilter", "StadiumView"],
   seating: ["StadiumView"],
   certificate: ["MarchVisualizer"],
   after: ["FamilyShareCard"],
